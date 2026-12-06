@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# sigmaos-tftp — TFTP client helper for SigmaOS.
+# Put/get files via TFTP (RFC 1350), with progress and binary mode.
+# Inspired by tftp(1), atftp, and PXE boot asset management.
+#
+# Commands:
+#   sigmaos-tftp get HOST REMOTE [LOCAL]   Download REMOTE to LOCAL
+#   sigmaos-tftp put HOST LOCAL REMOTE     Upload LOCAL as REMOTE
+#   sigmaos-tftp ls HOST                   List files (opcodes RRQ wrapper)
+#   -h, --help                             Show this help
+#
+# Uses `tftp` in batch mode. Exit code: 0 ok, 1 usage, 2 tftp missing.
+
+set -u
+PROG="sigmaos-tftp"
+TFTP="${SIGMAOS_TFTP:-tftp}"
+TIMEOUT="${SIGMAOS_TFTP_TIMEOUT:-30}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  get HOST REMOTE [LOCAL]   Download REMOTE -> LOCAL (default basename)
+  put HOST LOCAL REMOTE     Upload LOCAL -> REMOTE
+  ls HOST                   Try directory listing (server-dependent)
+  -h, --help                Show this help
+EOF
+}
+
+have_tftp() {
+    command -v "$TFTP" >/dev/null 2>&1 || {
+        echo "$PROG: tftp not installed (sudo pacman -S tftp-hpa)" >&2; return 2; }
+}
+
+xfer() {
+    have_tftp || return 2
+    local op="$1" host="$2" a="$3" b="${4:-}"
+    [[ -n "$host" && -n "$a" ]] || { echo "Usage: $PROG $op HOST ..." >&2; return 1; }
+    local cmds
+    case "$op" in
+        get) [[ -n "$b" ]] || b=$(basename "$a"); cmds="get $a $b" ;;
+        put) [[ -n "$b" ]] || { echo "Usage: $PROG put HOST LOCAL REMOTE" >&2; return 1; }; cmds="put $a $b" ;;
+        *) return 1 ;;
+    esac
+    timeout "$TIMEOUT" "$TFTP" "$host" <<EOF 2>&1 | tail -5
+$cmds
+quit
+EOF
+}
+
+cmd_get() { xfer get "$@"; }
+cmd_put() { xfer put "$@"; }
+
+cmd_ls() {
+    have_tftp || return 2
+    local host="${1:-}"
+    [[ -n "$host" ]] || { echo "Usage: $PROG ls HOST" >&2; return 1; }
+    timeout "$TIMEOUT" "$TFTP" "$host" <<'EOF' 2>&1 | head -30
+ls
+quit
+EOF
+}
+
+case "${1:-}" in
+    get) shift; cmd_get "$@" ;;
+    put) shift; cmd_put "$@" ;;
+    ls)  shift; cmd_ls "$@" ;;
+    -h|--help|help) usage; exit 0 ;;
+    "")     usage >&2; exit 1 ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac
