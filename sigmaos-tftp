@@ -34,7 +34,7 @@ have_tftp() {
 
 xfer() {
     have_tftp || return 2
-    local op="$1" host="$2" a="$3" b="${4:-}"
+    local op="${1:-}" host="${2:-}" a="${3:-}" b="${4:-}"
     [[ -n "$host" && -n "$a" ]] || { echo "Usage: $PROG $op HOST ..." >&2; return 1; }
     local cmds
     case "$op" in
