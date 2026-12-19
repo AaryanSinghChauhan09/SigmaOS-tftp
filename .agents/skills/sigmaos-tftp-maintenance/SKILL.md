@@ -1,6 +1,6 @@
 ---
 name: sigmaos-tftp-maintenance
-description: Maintain SigmaOS-tftp (sigmaos): TFTP client helper — get/put/list via tftp-hpa.
+description: "Maintain SigmaOS-tftp (sigmaos): TFTP client helper — get/put/list via tftp-hpa."
 ---
 
 # SigmaOS-tftp Maintenance & Parity Skill
