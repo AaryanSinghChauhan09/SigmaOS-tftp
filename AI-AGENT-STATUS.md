@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-tftp
 - **Description:** TFTP client helper — get/put/list via tftp-hpa.
-- **Implementation:** Shell tool(s): sigmaos-tftp
+- **Implementation:** shell tool(s): `sigmaos-tftp`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
