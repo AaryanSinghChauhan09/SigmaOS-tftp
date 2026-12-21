@@ -1,12 +1,12 @@
 # Changelog
 
-All notable changes to `SigmaOS-tftp` are documented in this file.
+## Unreleased
 
-The format is based on Keep a Changelog, and this project adheres to
-Semantic Versioning for its component contract.
+### Fixed
 
-## [Unreleased]
+- guard unset positional params under set -u (2026-12-06, `f237bc6`)
 
-### Added
+### Changed
 
-- Initial SigmaOS component implementation: TFTP client helper — get/put/list via tftp-hpa.
+- tools-sigmaos.sh: replace stub with working interconnect tool (2026-12-08, `08fefd9`)
+- Initial component: SigmaOS-tftp (2026-12-06, `d7f34ed`)
