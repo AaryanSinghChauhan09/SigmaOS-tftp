@@ -4,7 +4,7 @@ TFTP client helper — get/put/list via tftp-hpa.
 
 ## Overview
 
-`SigmaOS-tftp` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-tftp` — TFTP client helper — get/put/list via tftp-hpa. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, tested code, and SigmaOS identity only.
 
