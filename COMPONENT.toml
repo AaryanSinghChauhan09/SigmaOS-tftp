@@ -8,6 +8,7 @@ kind = "system_tool"
 version = "0.1.0"
 format = "bash"
 id = "sigmaos-tftp"
+language = "shell"
 license = "GPL-3.0-or-later"
 description = "TFTP client helper — get/put/list via tftp-hpa."
 
