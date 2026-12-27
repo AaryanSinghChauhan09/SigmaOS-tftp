@@ -2,7 +2,7 @@
 
 - **Description:** TFTP client helper — get/put/list via tftp-hpa.
 - **Kind:** system_tool
-- **Language:** Shell · **Maturity:** Stable
+- **Language:** shell · **Maturity:** Stable
 - **Implementation:** shell tool(s): `sigmaos-tftp`
 - **Tests:** `tests/` present
 - **Provides:** `file-transfer`
