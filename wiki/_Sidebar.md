@@ -1,6 +1,7 @@
 ## SigmaOS-tftp
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-tftp — Development Plan
 - [tftp_Wiki](tftp_Wiki.md) — SigmaOS-tftp Component Wiki
 
 ## Fleet
